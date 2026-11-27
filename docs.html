@@ -37,12 +37,12 @@
   <div class="doc">
     <h2 id="what">what it is</h2>
     <p>HELUX is a front end for <b>Solana Privacy Rings</b>, the shielded pool Helius put live on mainnet on 10 November 2026. It lets you shield any coin into a ring, send it privately, and take it back out. Your wallet stays public. Your amounts don't.</p>
-    <div class="call"><b>independent</b>HELUX is not made by Helius and isn't a Helius product. It's built on their public SDK and public endpoints.</div>
     <h2 id="see">what's visible</h2>
     <ul><li><b>visible:</b> both wallets in a transfer, the fact that a ring transfer happened, and every deposit into the ring or withdrawal out of it, with its amount.</li><li><b>hidden:</b> which coin moved inside the ring, how much, and every balance held inside it.</li><li><b>not yet:</b> anonymous rings that hide who paid whom. Helius has them under audit; they aren't live.</li></ul>
     <h2 id="keys">your keys</h2>
     <p>Your private wallet is derived from <b>one signature</b> your own wallet makes over a fixed message, inside this browser tab. That signature is secret key material: HELUX keeps it in memory, never sends it anywhere, and forgets it when you close the tab. Your Solana wallet still signs every transaction itself.</p>
-    <p><b>proofs:</b> to seal or unshield, the SDK completes the proof inputs with a secret from your keys and sends them, encrypted, to the ring's prover. The prover first has to prove it runs inside an attested secure enclave (a TEE), or nothing is sent. HELUX's own server never sees any of it.</p>
+    <p><b>proofs:</b> to seal or unshield, the SDK completes the proof inputs with a secret from your keys and sends them, encrypted, to the ring's prover. The prover first has to prove it runs inside an attested secure enclave (a TEE), or nothing is sent. Browsers can't reach the prover directly, so the request passes through HELUX's server, which can't read it: it's encrypted end to end to the enclave.</p>
+    <p><b>sync:</b> your tab asks the ring's indexer for the encrypted notes that belong to your keys, then decrypts them right here. Those lookups also pass through HELUX's server, because browsers can't call the indexer directly. Nothing is stored or logged.</p>
     <p><b>registration</b> is one public transaction that links your Solana address to your private address, so others can seal to you. It doesn't reveal any balance.</p>
     <h2 id="shield">shield</h2>
     <p>A deposit into the ring. SOL, SPL tokens and Token-2022 tokens all work. The deposit is public: anyone sees your wallet, the coin and the amount going in. From then on, what you hold inside is ciphertext.</p>
