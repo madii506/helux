@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>HELUX</title>
+<meta name="description" content="Your private wallet: shield, seal and unshield any coin through Solana Privacy Rings.">
+<meta name="theme-color" content="#0b0916">
+<meta property="og:title" content="HELUX">
+<meta property="og:description" content="Your private wallet: shield, seal and unshield any coin through Solana Privacy Rings.">
+<meta property="og:image" content="/assets/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/img/fav-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="/assets/img/fav-64.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/img/fav-192.png">
+<link rel="apple-touch-icon" href="/assets/img/touch-180.png">
+<link rel="preload" href="/assets/fonts/disp-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/h.css?v=1">
+</head>
+<body data-page="app">
+<div class="prog"></div><canvas id="field" aria-hidden="true"></canvas><div class="grain" aria-hidden="true"></div>
+<header class="top">
+  <a class="brand" href="/" aria-label="HELUX home"><img src="/assets/img/fav-64.png" alt="">HELUX</a>
+  <nav class="nav" aria-label="Main"><a href="/app">app</a><a href="/rings">the ring</a><a href="/scan">scan</a><a href="/#ring">how it works</a><a href="/docs">docs</a></nav>
+  <div class="tr"><button class="uvtog" type="button" aria-pressed="false" title="Reveal every redacted value on this page"><i></i><span class="uvt-l">reveal</span></button><a class="btn btn-p btn-s hcta" href="/app">open the app</a><button class="wbtn" id="wbtn" type="button"><i></i><span class="t">connect</span></button><button class="menu" type="button" aria-label="Open the menu"><span></span></button></div>
+</header>
+<div class="sheet"><button class="x" type="button" aria-label="Close the menu">×</button><a href="/">home</a><a href="/app">the app</a><a href="/rings">the ring</a><a href="/scan">scan a wallet</a><a href="/#ring">how it works</a><a href="/docs">docs</a></div>
+<main class="page">
+<div class="wrap">
+<div class="phead">
+  <div class="eye rv"><b>the</b> app</div>
+  <h1 class="rv">Your private <em>wallet.</em></h1>
+  <p class="rv d1">One signature makes it, inside this tab. Shield, seal and unshield any coin through Solana Privacy Rings. HELUX never sees a key.</p>
+</div>
+<div class="lay">
+  <div class="stack">
+    <div class="card pane rv" id="setup">
+      <h3>set up</h3><p class="sub">three steps, once per wallet.</p>
+      <div class="pstep" id="s1"><span class="n">1</span><div><b>connect your wallet</b><p id="s1p">Phantom, Solflare or Backpack.</p></div><button class="btn btn-g btn-s" id="b1" type="button">connect</button></div>
+      <div class="pstep" id="s2"><span class="n">2</span><div><b>make your private wallet</b><p id="s2p">sign one message. the keys are derived here, in this tab.</p></div><button class="btn btn-g btn-s" id="b2" type="button">sign</button></div>
+      <div class="pstep" id="s3"><span class="n">3</span><div><b>register it</b><p id="s3p">one transaction, so others can seal to you. public: it links your wallet to its private address.</p></div><button class="btn btn-g btn-s" id="b3" type="button">register</button></div>
+    </div>
+    <div class="card pane rv d1" id="act">
+      <div class="tabs" id="aTabs"><button class="on" type="button" data-a="shield">shield</button><button type="button" data-a="seal">seal</button><button type="button" data-a="unshield">unshield</button><button type="button" data-a="stash">stash</button></div>
+      <p class="sub" id="aSub" style="margin-top:16px"></p>
+      <div class="fgrid">
+        <div class="field"><label for="fAsset">coin</label><div class="inp"><select id="fAsset"><option value="SOL">SOL</option></select></div></div>
+        <div class="field"><label for="fAmt">amount</label><div class="inp"><input id="fAmt" inputmode="decimal" placeholder="0.0" autocomplete="off"><span id="fMax" style="cursor:pointer">max</span></div></div>
+        <div class="field full" id="fToW"><label for="fTo">to</label><div class="inp"><input id="fTo" placeholder="a Solana wallet address" autocomplete="off" spellcheck="false"></div></div>
+      </div>
+      <div class="sumbox" id="fSum" style="margin-top:16px"></div>
+      <div style="display:flex;gap:10px;margin-top:18px;flex-wrap:wrap"><button class="btn btn-p" id="fGo" type="button">shield</button></div>
+      <div class="msg" id="fMsg" style="margin-top:12px" aria-live="polite"></div>
+    </div>
+  </div>
+  <div class="stick2">
+    <div class="card pane rv d1">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h3>private balances</h3><button class="btn btn-g btn-s" id="bSync" type="button">sync</button></div>
+      <p class="sub">decrypted here with your viewing key. redacted until you reveal them.</p>
+      <div class="bal" id="bal"><div class="empty"><b>no private wallet yet.</b>make one in step 2.</div></div>
+      <div style="margin-top:14px"><button class="btn btn-g btn-s" id="bReveal" type="button" disabled>reveal amounts</button></div>
+    </div>
+    <div class="card pane rv d2">
+      <h3>your seal link</h3><p class="sub">share it and anyone can seal to you in one click.</p>
+      <div class="kv"><span>private address</span><b id="pAddr">—</b></div>
+      <div style="margin-top:12px"><button class="btn btn-g btn-s" id="bLink" type="button" disabled>copy my seal link</button></div>
+    </div>
+    <div class="card pane rv d3">
+      <h3>the ring</h3>
+      <div class="kv"><span>status</span><b id="rS">reading…</b></div>
+      <div class="kv"><span>last hour</span><b id="rH">…</b></div>
+      <div class="kv"><span>network</span><b>solana mainnet</b></div>
+    </div>
+  </div>
+</div>
+</div>
+</main>
+<script type="module" src="/assets/js/app.js?v=1"></script>
+</body>
+</html>

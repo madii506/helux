@@ -1,0 +1,21 @@
+{
+  "name": "helux",
+  "private": true,
+  "description": "The onchain privacy layer. Shield, seal and stash any coin on Solana Privacy Rings.",
+  "engines": {
+    "node": "22.x"
+  },
+  "scripts": {
+    "bundle": "sh build.sh",
+    "dev": "node dev/server.cjs",
+    "dev:sample": "MOCK=1 PORT=8961 node dev/server.cjs"
+  },
+  "dependencies": {
+    "@heliuslabs/zolana": "0.8.0-alpha",
+    "@solana/kit": "^8.6.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "three": "0.170.0"
+  }
+}

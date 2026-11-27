@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>HELUX</title>
+<meta name="description" content="How HELUX works: what you sign, what the chain sees, where your keys live.">
+<meta name="theme-color" content="#0b0916">
+<meta property="og:title" content="HELUX">
+<meta property="og:description" content="How HELUX works: what you sign, what the chain sees, where your keys live.">
+<meta property="og:image" content="/assets/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/img/fav-32.png">
+<link rel="icon" type="image/png" sizes="64x64" href="/assets/img/fav-64.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/img/fav-192.png">
+<link rel="apple-touch-icon" href="/assets/img/touch-180.png">
+<link rel="preload" href="/assets/fonts/disp-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/h.css?v=1">
+</head>
+<body data-page="docs">
+<div class="prog"></div><canvas id="field" aria-hidden="true"></canvas><div class="grain" aria-hidden="true"></div>
+<header class="top">
+  <a class="brand" href="/" aria-label="HELUX home"><img src="/assets/img/fav-64.png" alt="">HELUX</a>
+  <nav class="nav" aria-label="Main"><a href="/app">app</a><a href="/rings">the ring</a><a href="/scan">scan</a><a href="/#ring">how it works</a><a href="/docs">docs</a></nav>
+  <div class="tr"><button class="uvtog" type="button" aria-pressed="false" title="Reveal every redacted value on this page"><i></i><span class="uvt-l">reveal</span></button><a class="btn btn-p btn-s hcta" href="/app">open the app</a><button class="wbtn" id="wbtn" type="button"><i></i><span class="t">connect</span></button><button class="menu" type="button" aria-label="Open the menu"><span></span></button></div>
+</header>
+<div class="sheet"><button class="x" type="button" aria-label="Close the menu">×</button><a href="/">home</a><a href="/app">the app</a><a href="/rings">the ring</a><a href="/scan">scan a wallet</a><a href="/#ring">how it works</a><a href="/docs">docs</a></div>
+<main class="page">
+<div class="wrap">
+<div class="phead">
+  <div class="eye rv"><b>the</b> docs</div>
+  <h1 class="rv">How HELUX <em>works.</em></h1>
+  <p class="rv d1">What you sign, what the chain sees, where your keys live, and what isn't proven yet.</p>
+</div>
+<div class="docs">
+  <nav class="toc" aria-label="On this page"><a href="#what">what it is</a><a href="#see">what's visible</a><a href="#keys">your keys</a><a href="#shield">shield</a><a href="#seal">seal</a><a href="#unshield">unshield</a><a href="#stash">stash</a><a href="#ring">the ring</a><a href="#limits">limits</a><a href="#unproven">not proven yet</a><a href="#builders">for builders</a></nav>
+  <div class="doc">
+    <h2 id="what">what it is</h2>
+    <p>HELUX is a front end for <b>Solana Privacy Rings</b>, the shielded pool Helius put live on mainnet on 10 November 2026. It lets you shield any coin into a ring, send it privately, and take it back out. Your wallet stays public. Your amounts don't.</p>
+    <div class="call"><b>independent</b>HELUX is not made by Helius and isn't a Helius product. It's built on their public SDK and public endpoints.</div>
+    <h2 id="see">what's visible</h2>
+    <ul><li><b>visible:</b> both wallets in a transfer, the fact that a ring transfer happened, and every deposit into the ring or withdrawal out of it, with its amount.</li><li><b>hidden:</b> which coin moved inside the ring, how much, and every balance held inside it.</li><li><b>not yet:</b> anonymous rings that hide who paid whom. Helius has them under audit; they aren't live.</li></ul>
+    <h2 id="keys">your keys</h2>
+    <p>Your private wallet is derived from <b>one signature</b> your own wallet makes over a fixed message, inside this browser tab. That signature is secret key material: HELUX keeps it in memory, never sends it anywhere, and forgets it when you close the tab. Your Solana wallet still signs every transaction itself.</p>
+    <p><b>proofs:</b> to seal or unshield, the SDK completes the proof inputs with a secret from your keys and sends them, encrypted, to the ring's prover. The prover first has to prove it runs inside an attested secure enclave (a TEE), or nothing is sent. HELUX's own server never sees any of it.</p>
+    <p><b>registration</b> is one public transaction that links your Solana address to your private address, so others can seal to you. It doesn't reveal any balance.</p>
+    <h2 id="shield">shield</h2>
+    <p>A deposit into the ring. SOL, SPL tokens and Token-2022 tokens all work. The deposit is public: anyone sees your wallet, the coin and the amount going in. From then on, what you hold inside is ciphertext.</p>
+    <h2 id="seal">seal</h2>
+    <p>A private transfer to another registered wallet. A zero-knowledge proof moves the value; the chain checks the proof, never the numbers. If the receiver isn't registered, a seal can't reach them, so the app offers a public unshield to them instead and says it's public.</p>
+    <h2 id="unshield">unshield</h2>
+    <p>A withdrawal to any public address. Leaving the ring is public again, so the amount out is visible.</p>
+    <h2 id="stash">stash</h2>
+    <p>Two steps in one place: swap SOL for hSOL, Helius's staking token, then shield the hSOL. Staking yield accrues inside the token's price, so the stash keeps earning while the balance stays encrypted.</p>
+    <h2 id="ring">the ring</h2>
+    <p>The ring is a program on Solana: <code id="dProg">ring1GaLCuJnkUMVkX2JeZLTTX17wKsV4fZmPVzXANW</code>. The live page reads every transaction that touches it. A ring transfer costs about 140,000 compute units, and one ring tree handles roughly 86 private transfers per block.</p>
+    <h2 id="limits">limits</h2>
+    <ul><li>Wallets stay public. HELUX hides coins and amounts, not counterparties.</li><li>Deposits and withdrawals are public by design.</li><li>A seal needs a registered receiver.</li><li>Privacy Rings is in beta. Audits: Certora, OtterSec, ZK Security. Formal verification is due by the end of 2026.</li><li>Your wallet must be able to sign Solana's newer version-1 transactions, which proof-carrying transfers need. If yours can't yet, the app says so before anything is sent.</li></ul>
+    <h2 id="unproven">not proven yet</h2>
+    <p>What's built and what's been seen working are different things. Today:</p>
+    <ul><li>The private wallet derivation is the SDK's own, and it runs in the browser.</li><li>Shield, seal and unshield are built with the SDK against mainnet endpoints, but the first real transfer through this site is the first proof.</li><li>Stash needs a Jupiter swap to hSOL before the shield. Both halves are standard, but they haven't run together here yet.</li></ul>
+    <h2 id="builders">for builders</h2>
+    <p>Everything here is public: the ring reads come from Solana RPC, the shielded state from the Privacy Rings indexer, and proofs from Helius's attested prover. The SDK is <code>@heliuslabs/zolana</code>.</p>
+  </div>
+</div>
+</div>
+</main>
+<script type="module" src="/assets/js/app.js?v=1"></script>
+</body>
+</html>
